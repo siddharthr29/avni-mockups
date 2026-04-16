@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avni Operational Dashboard - Feature Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #333; }
+
+  /* Header */
+  .header { background: #2196F3; color: white; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 18px; font-weight: 500; }
+  .org-selector { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 16px; border-radius: 4px; font-size: 14px; }
+  .header-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+
+  /* Page labels */
+  .page-label { background: #E3F2FD; border-left: 4px solid #2196F3; padding: 16px 24px; margin: 0; font-size: 22px; font-weight: 600; color: #1565C0; }
+  .page-sublabel { color: #666; font-size: 14px; font-weight: 400; margin-top: 4px; }
+  .mockup-note { background: #FFF3E0; border: 1px dashed #FF9800; padding: 12px 24px; color: #E65100; font-size: 13px; text-align: center; }
+
+  /* Section dividers */
+  .section-divider { background: #ECEFF1; padding: 40px 24px 16px; text-align: center; }
+  .section-divider h2 { color: #455A64; font-size: 16px; text-transform: uppercase; letter-spacing: 2px; }
+  .section-divider p { color: #78909C; font-size: 13px; margin-top: 4px; }
+
+  /* ====== SCREEN 1: Admin Dashboard with new card ====== */
+  .admin-grid { display: flex; flex-wrap: wrap; gap: 24px; padding: 32px; justify-content: center; max-width: 1200px; margin: 0 auto; }
+  .admin-card { background: white; border-radius: 12px; width: 180px; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08); cursor: pointer; transition: box-shadow 0.2s; }
+  .admin-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+  .admin-card .icon { font-size: 48px; color: #2196F3; margin-bottom: 12px; }
+  .admin-card .label { font-size: 14px; color: #333; font-weight: 500; text-align: center; }
+  .admin-card.new-card { border: 2px solid #FF9800; position: relative; }
+  .admin-card.new-card .icon { color: #FF9800; }
+  .new-badge { position: absolute; top: -8px; right: -8px; background: #FF9800; color: white; font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+
+  /* ====== SCREEN 2: Operational Dashboard ====== */
+  .dashboard-container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+  /* Summary cards row */
+  .summary-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .summary-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .summary-card .number { font-size: 36px; font-weight: 700; }
+  .summary-card .label2 { font-size: 13px; color: #666; margin-top: 4px; }
+  .summary-card .trend { font-size: 12px; margin-top: 8px; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+  .trend-up { background: #FFEBEE; color: #C62828; }
+  .trend-down { background: #E8F5E9; color: #2E7D32; }
+  .trend-neutral { background: #E3F2FD; color: #1565C0; }
+  .card-red .number { color: #C62828; }
+  .card-orange .number { color: #E65100; }
+  .card-green .number { color: #2E7D32; }
+  .card-blue .number { color: #1565C0; }
+
+  /* Three column layout */
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .panel { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden; }
+  .panel-header { padding: 16px 20px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; }
+  .panel-header h3 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .panel-header .icon-sm { font-size: 18px; }
+  .panel-body { padding: 16px 20px; }
+
+  /* Rule failures section */
+  .rft-list { list-style: none; }
+  .rft-item { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+  .rft-item:last-child { border-bottom: none; }
+  .rft-error { font-size: 13px; font-weight: 600; color: #C62828; }
+  .rft-meta { font-size: 11px; color: #999; margin-top: 2px; }
+  .rft-count { background: #FFEBEE; color: #C62828; font-size: 11px; padding: 2px 8px; border-radius: 10px; float: right; font-weight: 600; }
+  .rft-ai-badge { background: #E8EAF6; color: #283593; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; font-weight: 600; }
+  .view-fix-btn { background: #2196F3; color: white; border: none; padding: 4px 10px; border-radius: 4px; font-size: 11px; cursor: pointer; margin-top: 6px; }
+
+  /* Stability metrics */
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f5f5f5; }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-name { font-size: 13px; }
+  .metric-value { font-size: 13px; font-weight: 600; }
+  .metric-bar { height: 6px; background: #e0e0e0; border-radius: 3px; width: 80px; margin-left: 8px; display: inline-block; vertical-align: middle; }
+  .metric-bar-fill { height: 100%; border-radius: 3px; }
+  .fill-good { background: #4CAF50; }
+  .fill-warn { background: #FF9800; }
+  .fill-bad { background: #F44336; }
+  .firebase-badge { font-size: 10px; color: #FF9800; font-weight: 600; padding: 1px 6px; background: #FFF3E0; border-radius: 3px; }
+
+  /* Usage metrics */
+  .usage-chart { padding: 12px 0; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 0 4px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .bar { width: 100%; border-radius: 3px 3px 0 0; min-height: 4px; }
+  .bar-label { font-size: 9px; color: #999; margin-top: 4px; }
+  .bar-val { font-size: 9px; color: #666; margin-bottom: 2px; font-weight: 600; }
+  .bar-blue { background: #2196F3; }
+  .bar-green { background: #4CAF50; }
+  .usage-stat { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #f0f0f0; font-size: 13px; }
+  .usage-stat .val { font-weight: 600; }
+  .etl-badge { font-size: 10px; color: #7B1FA2; font-weight: 600; padding: 1px 6px; background: #F3E5F5; border-radius: 3px; }
+
+  /* ====== SCREEN 3: AI Fix Detail ====== */
+  .fix-detail { max-width: 900px; margin: 0 auto; padding: 24px; }
+  .fix-card { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow: hidden; }
+  .fix-card-header { padding: 16px 20px; background: #FAFAFA; border-bottom: 1px solid #eee; }
+  .fix-card-header h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .fix-card-body { padding: 20px; }
+  .error-box { background: #FFF3F0; border: 1px solid #FFCDD2; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+  .error-box .error-title { color: #C62828; font-weight: 600; font-size: 14px; }
+  .error-box .error-detail { color: #666; font-size: 13px; margin-top: 4px; }
+  .error-box .error-stats { display: flex; gap: 20px; margin-top: 8px; font-size: 12px; color: #999; }
+  .ai-section { background: #F3E5F5; border: 1px solid #CE93D8; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+  .ai-section h4 { color: #6A1B9A; font-size: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .ai-section p { font-size: 13px; color: #4A148C; line-height: 1.6; }
+  .code-block { background: #263238; color: #EEFFFF; border-radius: 6px; padding: 16px; font-family: 'Fira Code', 'SF Mono', monospace; font-size: 12px; line-height: 1.6; overflow-x: auto; margin-top: 12px; }
+  .code-comment { color: #546E7A; }
+  .code-keyword { color: #C792EA; }
+  .code-string { color: #C3E88D; }
+  .code-fn { color: #82AAFF; }
+  .code-var { color: #F07178; }
+  .affected-list { margin-top: 12px; }
+  .affected-item { background: #FFF8E1; border: 1px solid #FFE082; border-radius: 4px; padding: 8px 12px; margin-bottom: 6px; font-size: 12px; display: flex; justify-content: space-between; }
+
+  /* Breadcrumb */
+  .breadcrumb { padding: 12px 24px; font-size: 13px; color: #999; }
+  .breadcrumb a { color: #2196F3; text-decoration: none; }
+  .breadcrumb span { margin: 0 6px; }
+
+  /* Full width panel */
+  .full-width { grid-column: 1 / -1; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+  /* Tab bar */
+  .tab-bar { display: flex; gap: 0; border-bottom: 2px solid #e0e0e0; margin-bottom: 16px; }
+  .tab { padding: 10px 20px; font-size: 13px; font-weight: 500; color: #666; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+  .tab.active { color: #2196F3; border-bottom-color: #2196F3; }
+
+  /* Severity dots */
+  .sev-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .sev-critical { background: #F44336; }
+  .sev-high { background: #FF9800; }
+  .sev-medium { background: #FFC107; }
+  .sev-low { background: #4CAF50; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .three-col { grid-template-columns: 1fr; }
+    .summary-row { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SCREEN 1: Admin Dashboard ==================== -->
+<div class="section-divider">
+  <h2>Screen 1 of 3</h2>
+  <p>New "Operational Dashboard" card on the Admin home page</p>
+</div>
+
+<div class="header">
+  <h1>Home</h1>
+  <div class="header-right">
+    <select class="org-selector">
+      <option>Select Organisation: Calcutta Kids</option>
+    </select>
+    <span>EXIT ORGANISATION</span>
+    <span>Calcutta Kids (siddharth)</span>
+  </div>
+</div>
+
+<div style="background: white; padding: 20px 0;">
+  <div class="admin-grid">
+    <div class="admin-card"><div class="icon">&#128101;</div><div class="label">Admin</div></div>
+    <div class="admin-card"><div class="icon">&#128295;</div><div class="label">Create App</div></div>
+    <div class="admin-card"><div class="icon">&#128196;</div><div class="label">Documentation</div></div>
+    <div class="admin-card"><div class="icon">&#9745;</div><div class="label">Assignment</div></div>
+    <div class="admin-card"><div class="icon">&#128225;</div><div class="label">Broadcast</div></div>
+    <div class="admin-card"><div class="icon">&#127760;</div><div class="label">Translations</div></div>
+    <div class="admin-card"><div class="icon">&#10068;</div><div class="label">Support And Training</div></div>
+    <div class="admin-card new-card">
+      <div class="new-badge">NEW</div>
+      <div class="icon">&#128200;</div>
+      <div class="label">Operational Dashboard</div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup-note">
+  &#9757; Clicking "Operational Dashboard" opens the view below &#8595;
+</div>
+
+<!-- ==================== SCREEN 2: Operational Dashboard ==================== -->
+<div class="section-divider">
+  <h2>Screen 2 of 3</h2>
+  <p>The Operational Dashboard - three sections: Rule Failures, App Stability, App Usability</p>
+</div>
+
+<div class="header">
+  <h1>&#128200; Operational Dashboard</h1>
+  <div class="header-right">
+    <select class="org-selector">
+      <option>Select Organisation: Calcutta Kids</option>
+    </select>
+    <span>EXIT ORGANISATION</span>
+    <span>Calcutta Kids (siddharth)</span>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="#">Home</a> <span>></span> Operational Dashboard
+</div>
+
+<div class="dashboard-container">
+
+  <!-- Summary cards -->
+  <div class="summary-row">
+    <div class="summary-card card-red">
+      <div class="number">897</div>
+      <div class="label2">Open Rule Failures</div>
+      <span class="trend trend-up">&#9650; 12% from last week</span>
+    </div>
+    <div class="summary-card card-orange">
+      <div class="number">2.4s</div>
+      <div class="label2">Avg Screen Load Time</div>
+      <span class="trend trend-down">&#9660; 0.3s improvement</span>
+    </div>
+    <div class="summary-card card-green">
+      <div class="number">342</div>
+      <div class="label2">Syncs This Week</div>
+      <span class="trend trend-neutral">&#8212; Stable</span>
+    </div>
+    <div class="summary-card card-blue">
+      <div class="number">28</div>
+      <div class="label2">Active Users (7d)</div>
+      <span class="trend trend-down">&#9660; 3 from last week</span>
+    </div>
+  </div>
+
+  <!-- Three panels -->
+  <div class="three-col">
+
+    <!-- PANEL 1: Rule Failure Summary -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3><span class="icon-sm" style="color:#C62828;">&#9888;</span> Rule Failure Summary</h3>
+        <a href="#" style="font-size:12px; color:#2196F3; text-decoration:none;">View All 897 &rarr;</a>
+      </div>
+      <div class="panel-body">
+        <div class="tab-bar">
+          <div class="tab active">By Error Type</div>
+          <div class="tab">By Rule</div>
+          <div class="tab">By Form</div>
+        </div>
+        <ul class="rft-list">
+          <li class="rft-item">
+            <div>
+              <span class="sev-dot sev-critical"></span>
+              <span class="rft-error">undefined is not a function</span>
+              <span class="rft-count">523</span>
+            </div>
+            <div class="rft-meta">Rule: visitScheduleRule &bull; Source: ANC Encounter &bull; Since Jan 30</div>
+            <div style="margin-top:6px;">
+              <span class="rft-ai-badge">&#10024; AI Fix Available</span>
+              <button class="view-fix-btn">View Suggested Fix</button>
+            </div>
+          </li>
+          <li class="rft-item">
+            <div>
+              <span class="sev-dot sev-high"></span>
+              <span class="rft-error">Cannot read property 'name' of null</span>
+              <span class="rft-count">198</span>
+            </div>
+            <div class="rft-meta">Rule: enrolmentEligibilityCheck &bull; Source: Child Enrolment &bull; Since Feb 15</div>
+            <div style="margin-top:6px;">
+              <span class="rft-ai-badge">&#10024; AI Fix Available</span>
+              <button class="view-fix-btn">View Suggested Fix</button>
+            </div>
+          </li>
+          <li class="rft-item">
+            <div>
+              <span class="sev-dot sev-medium"></span>
+              <span class="rft-error">moment is not defined</span>
+              <span class="rft-count">112</span>
+            </div>
+            <div class="rft-meta">Rule: decisionRule &bull; Source: Delivery &bull; Since Mar 1</div>
+            <div style="margin-top:6px;">
+              <span class="rft-ai-badge">&#10024; AI Fix Available</span>
+              <button class="view-fix-btn">View Suggested Fix</button>
+            </div>
+          </li>
+          <li class="rft-item">
+            <div>
+              <span class="sev-dot sev-low"></span>
+              <span class="rft-error">getObservationValue returns undefined</span>
+              <span class="rft-count">64</span>
+            </div>
+            <div class="rft-meta">Rule: subjectSummaryRule &bull; Source: Registration &bull; Since Mar 10</div>
+            <div style="margin-top:6px;">
+              <span class="rft-ai-badge">&#10024; AI Fix Available</span>
+              <button class="view-fix-btn">View Suggested Fix</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PANEL 2: App Stability (Firebase) -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3><span class="icon-sm" style="color:#FF9800;">&#9889;</span> App Stability</h3>
+        <span class="firebase-badge">&#128293; Firebase</span>
+      </div>
+      <div class="panel-body">
+        <div class="tab-bar">
+          <div class="tab active">Screen Load Times</div>
+          <div class="tab">Crashes</div>
+        </div>
+
+        <div class="metric-row">
+          <span class="metric-name">Registration Form</span>
+          <span>
+            <span class="metric-value">1.2s</span>
+            <span class="metric-bar"><span class="metric-bar-fill fill-good" style="width:30%"></span></span>
+          </span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">ANC Encounter</span>
+          <span>
+            <span class="metric-value">2.8s</span>
+            <span class="metric-bar"><span class="metric-bar-fill fill-warn" style="width:60%"></span></span>
+          </span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Search Screen</span>
+          <span>
+            <span class="metric-value">4.1s</span>
+            <span class="metric-bar"><span class="metric-bar-fill fill-bad" style="width:85%"></span></span>
+          </span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Dashboard</span>
+          <span>
+            <span class="metric-value">3.2s</span>
+            <span class="metric-bar"><span class="metric-bar-fill fill-warn" style="width:70%"></span></span>
+          </span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Sync Screen</span>
+          <span>
+            <span class="metric-value">1.5s</span>
+            <span class="metric-bar"><span class="metric-bar-fill fill-good" style="width:35%"></span></span>
+          </span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Enrolment Form</span>
+          <span>
+            <span class="metric-value">2.1s</span>
+            <span class="metric-bar"><span class="metric-bar-fill fill-warn" style="width:50%"></span></span>
+          </span>
+        </div>
+        <div class="metric-row" style="border-top: 2px solid #eee; margin-top: 8px; padding-top: 12px;">
+          <span class="metric-name"><strong>Crash-free rate</strong></span>
+          <span class="metric-value" style="color:#2E7D32;">98.7%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name"><strong>ANR rate</strong></span>
+          <span class="metric-value" style="color:#FF9800;">1.3%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: App Usability (ETL) -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3><span class="icon-sm" style="color:#1565C0;">&#128202;</span> App Usability</h3>
+        <span class="etl-badge">&#128451; ETL</span>
+      </div>
+      <div class="panel-body">
+        <div class="tab-bar">
+          <div class="tab active">Syncs / Week</div>
+          <div class="tab">User Activity</div>
+        </div>
+
+        <div class="usage-chart">
+          <div class="bar-chart">
+            <div class="bar-col"><div class="bar-val">42</div><div class="bar bar-blue" style="height:35px;"></div><div class="bar-label">Mon</div></div>
+            <div class="bar-col"><div class="bar-val">56</div><div class="bar bar-blue" style="height:47px;"></div><div class="bar-label">Tue</div></div>
+            <div class="bar-col"><div class="bar-val">38</div><div class="bar bar-blue" style="height:32px;"></div><div class="bar-label">Wed</div></div>
+            <div class="bar-col"><div class="bar-val">67</div><div class="bar bar-blue" style="height:56px;"></div><div class="bar-label">Thu</div></div>
+            <div class="bar-col"><div class="bar-val">51</div><div class="bar bar-blue" style="height:43px;"></div><div class="bar-label">Fri</div></div>
+            <div class="bar-col"><div class="bar-val">45</div><div class="bar bar-green" style="height:38px;"></div><div class="bar-label">Sat</div></div>
+            <div class="bar-col"><div class="bar-val">43</div><div class="bar bar-green" style="height:36px;"></div><div class="bar-label">Sun</div></div>
+          </div>
+        </div>
+
+        <div class="usage-stat"><span>Total syncs this week</span><span class="val">342</span></div>
+        <div class="usage-stat"><span>Avg syncs per user/day</span><span class="val">1.7</span></div>
+        <div class="usage-stat"><span>Users who synced today</span><span class="val">18 / 28</span></div>
+        <div class="usage-stat"><span>Failed syncs</span><span class="val" style="color:#C62828;">4</span></div>
+        <div class="usage-stat"><span>Avg sync duration</span><span class="val">45s</span></div>
+        <div class="usage-stat" style="border-top: 2px solid #eee; margin-top:8px; padding-top:12px;">
+          <span><strong>Last 30 days registrations</strong></span><span class="val">156</span>
+        </div>
+        <div class="usage-stat">
+          <span><strong>Last 30 days encounters</strong></span><span class="val">892</span>
+        </div>
+        <div class="usage-stat">
+          <span><strong>Inactive users (>7d)</strong></span><span class="val" style="color:#FF9800;">5</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="mockup-note">
+  &#9757; Clicking "View Suggested Fix" on any rule failure opens the detail view below &#8595;
+</div>
+
+<!-- ==================== SCREEN 3: AI Fix Detail ==================== -->
+<div class="section-divider">
+  <h2>Screen 3 of 3</h2>
+  <p>AI-Suggested Fix for a Rule Failure - with code examples</p>
+</div>
+
+<div class="header">
+  <h1>&#128200; Operational Dashboard</h1>
+  <div class="header-right">
+    <select class="org-selector">
+      <option>Select Organisation: Calcutta Kids</option>
+    </select>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="#">Home</a> <span>></span> <a href="#">Operational Dashboard</a> <span>></span> Rule Failure Detail
+</div>
+
+<div class="fix-detail">
+
+  <!-- Error summary -->
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <h3><span class="sev-dot sev-critical"></span> undefined is not a function</h3>
+    </div>
+    <div class="fix-card-body">
+      <div class="error-box">
+        <div class="error-title">TypeError: undefined is not a function</div>
+        <div class="error-detail">Occurs in <strong>visitScheduleRule</strong> of ANC Encounter form when scheduling the next ANC visit.</div>
+        <div class="error-stats">
+          <span>&#128196; 523 occurrences</span>
+          <span>&#128100; 14 affected users</span>
+          <span>&#128197; First seen: Jan 30, 2026</span>
+          <span>&#128241; Android app</span>
+        </div>
+      </div>
+
+      <!-- Affected individuals -->
+      <h4 style="font-size:14px; margin-bottom:8px; color:#666;">Recent Affected Records</h4>
+      <div class="affected-list">
+        <div class="affected-item">
+          <span>Individual: <strong>6a0665ad-9d2a-46...</strong></span>
+          <span style="color:#999;">2026-03-20 10:34</span>
+        </div>
+        <div class="affected-item">
+          <span>Individual: <strong>9fb9698e-9777-48...</strong></span>
+          <span style="color:#999;">2026-03-20 09:15</span>
+        </div>
+        <div class="affected-item">
+          <span>Individual: <strong>99e9d429-9c0f-4fb...</strong></span>
+          <span style="color:#999;">2026-02-26 16:22</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Analysis -->
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <h3>&#10024; AI Root Cause Analysis</h3>
+    </div>
+    <div class="fix-card-body">
+      <div class="ai-section">
+        <h4>&#129504; Diagnosis</h4>
+        <p>The <code>visitScheduleRule</code> calls <code>individual.getObservationValue()</code> on a concept UUID that returns <code>undefined</code> when the observation hasn't been filled yet. The rule then tries to call <code>.includes()</code> on the undefined value, causing the TypeError.</p>
+        <p style="margin-top:8px;">This is a <strong>null-safety issue</strong> &mdash; the rule assumes the observation always exists, but it's optional on the form.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggested fix with code -->
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <h3>&#128736; Suggested Fix</h3>
+    </div>
+    <div class="fix-card-body">
+      <div class="ai-section">
+        <h4>&#9989; Solution: Add null check before accessing observation value</h4>
+        <p>Wrap the <code>getObservationValue()</code> call with a null check. This is a common pattern in Avni rules.</p>
+      </div>
+
+      <h4 style="font-size: 13px; color: #C62828; margin-bottom: 8px;">&#10060; Current Code (broken)</h4>
+      <div class="code-block">
+<span class="code-comment">// visitScheduleRule in ANC Encounter</span>
+<span class="code-keyword">const</span> <span class="code-var">highRiskCondition</span> = individual
+  .<span class="code-fn">getObservationValue</span>(<span class="code-string">'a1b2c3d4-...'</span>)
+  .<span class="code-fn">includes</span>(<span class="code-string">'High Risk'</span>);  <span class="code-comment">// Crashes here when undefined!</span>
+
+<span class="code-keyword">if</span> (highRiskCondition) {
+  scheduleBuilder.<span class="code-fn">add</span>({
+    <span class="code-var">name</span>: <span class="code-string">"ANC"</span>,
+    <span class="code-var">encounterType</span>: <span class="code-string">"ANC"</span>,
+    <span class="code-var">earliestDate</span>: moment(encounterDateTime).<span class="code-fn">add</span>(7, <span class="code-string">'days'</span>)
+  });
+}
+      </div>
+
+      <h4 style="font-size: 13px; color: #2E7D32; margin: 16px 0 8px;">&#9989; Fixed Code</h4>
+      <div class="code-block">
+<span class="code-comment">// visitScheduleRule in ANC Encounter - FIXED</span>
+<span class="code-keyword">const</span> <span class="code-var">obsValue</span> = individual.<span class="code-fn">getObservationValue</span>(<span class="code-string">'a1b2c3d4-...'</span>);
+<span class="code-keyword">const</span> <span class="code-var">highRiskCondition</span> = obsValue
+  && obsValue.<span class="code-fn">includes</span>(<span class="code-string">'High Risk'</span>);  <span class="code-comment">// Safe: won't crash if undefined</span>
+
+<span class="code-keyword">if</span> (highRiskCondition) {
+  scheduleBuilder.<span class="code-fn">add</span>({
+    <span class="code-var">name</span>: <span class="code-string">"ANC"</span>,
+    <span class="code-var">encounterType</span>: <span class="code-string">"ANC"</span>,
+    <span class="code-var">earliestDate</span>: moment(encounterDateTime).<span class="code-fn">add</span>(7, <span class="code-string">'days'</span>)
+  });
+}
+      </div>
+
+      <div style="margin-top: 16px; padding: 12px; background: #E8F5E9; border-radius: 6px; font-size: 13px; color: #1B5E20;">
+        <strong>&#128161; Impact:</strong> Fixing this rule will resolve <strong>523 open failures</strong> affecting <strong>14 users</strong>. The fix is backward-compatible and won't affect existing data.
+      </div>
+
+      <div style="margin-top: 12px; display: flex; gap: 8px;">
+        <button style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer; font-weight: 500;">
+          &#9989; Apply Fix & Close Errors
+        </button>
+        <button style="background: white; color: #666; border: 1px solid #ddd; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer;">
+          &#128203; Copy Code
+        </button>
+        <button style="background: white; color: #666; border: 1px solid #ddd; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer;">
+          &#128064; View Rule in Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="background: #263238; color: #78909C; padding: 24px; text-align: center; font-size: 12px; margin-top: 40px;">
+  Avni Operational Dashboard &mdash; Feature Mockup &mdash; April 2026<br>
+  Data sources: Rule Failure Table (Avni DB) &bull; Firebase Performance &bull; ETL Tables (sync_telemetry, user_activity)
+</div>
+
+</body>
+</html>
